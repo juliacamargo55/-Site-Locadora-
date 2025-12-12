@@ -1,0 +1,159 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+         <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+
+        <title>Formulário</title>
+        <style>
+            body {
+                background-color:  rgb(192, 249, 246);}
+            h2 {
+                color:  rgb(13, 126, 120);
+                font-family: "Abril Fatface", cursive;
+                margin-bottom: 2px;
+            }
+.pedido {
+    width: 90%;
+    max-width: 600px; 
+    margin: 30px auto;
+    padding: 20px;
+    background-color: rgb(233, 233, 187); 
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+.pedido legend {
+    color: rgb(13, 126, 120);
+    font-size: 20px;
+    font-family: "Abril Fatface", cursive;
+}
+
+.pedido label {
+    display: block; 
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: lightseagreen;
+    font-size: 16px;
+    font-family: "DM Serif Text", serif;
+}
+
+.pedido input[type="text"],
+.pedido input[type="email"],
+.pedido input[type="tel"],
+.pedido input[type="number"],
+.pedido select,
+.pedido textarea, 
+.pedido input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: sans-serif;
+    color: #333;
+}
+
+
+
+.botao-enviar {
+    background-color: lightseagreen;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+    width: 100%; 
+}
+
+.botao-enviar:hover {
+    background-color: rgb(13, 126, 120);
+}
+        </style>
+    </head>
+    <body>
+        <section id="pedido" style="padding-top: 30px; text-align: center;">
+    <h2>Faça seu Pedido de DVD</h2>
+
+    <form action="#" method="POST" class="pedido">
+        
+     
+            <legend>Seus Dados</legend>
+
+            <label for="nome">Nome Completo:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="senha">Senha:</label>
+            <input type="password" name="senha" id="senha" placeholder="Insira sua senha" required>
+
+            <label for="telefone">Telefone:</label>
+            <input type="tel" id="telefone" name="telefone" required pattern="[0-9]{10,11}" placeholder="(99) 99999-9999">
+
+            <label for="cpf">CPF:</label>
+                <input type="text" id="cpf" name="cpf" required pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" placeholder="000.000.000-00">
+       
+<br><br>
+        
+
+            <legend>Endereço de Entrega</legend>
+             <label for="estado">Estado:</label>
+            <input type="text" id="estado" name="estado" required>
+
+              <label for="cidade">Cidade:</label>
+            <input type="text" id="cidade" name="cidade" required>
+
+        
+            <label for="rua">Rua:</label>
+            <input type="text" id="rua" name="rua" required>
+
+             <label for="bairro">Bairro:</label>
+            <input type="text" id="bairro" name="bairro" required>
+              
+                <label for="cep">CEP:</label>
+            <input type="text" id="cep" name="cep" required placeholder="99999-999">
+             <label for="num">Nº:</label>
+            <input type="number" id="num" name="num" required>
+
+
+            <br><br>
+            <legend>Detalhes do Pedido</legend>
+
+            <label for="pagamento">Selecione a Forma de Pagamento:</label>
+            <select id="pagamento" name="pagamento" required>
+                <option value="debito">Débito</option>
+                <option value="credito">Crédito</option>
+                <option value="pix"> Pix</option>
+                <option value="boleto"> Boleto</option>
+                </select>
+
+                <label for="frete">Selecione a Forma de Entrega:</label>
+            <select id="frete" name="frete" required>
+                <option value="padrao">Padrão</option>
+                <option value="express">Express</option>
+            
+                </select>
+
+               <label for="dvd">Selecione o Prazo de Locação</label>
+            <select id="dvd" name="dvd" required>
+                <option value="3">3 Dias</option>
+                <option value="5">5 Dias</option>
+                <option value="7">7 Dias</option>
+                <option value="1">1 Mês</option>
+                </select>
+            
+       
+
+        <button type="submit" class="botao-enviar">Confirmar Pedido</button>
+    </form>
+</section>
+    </body>
+</html>

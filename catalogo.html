@@ -1,0 +1,2980 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+
+    <title>Catalogo de filmes</title>
+
+    <style>
+        body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: rgb(192, 249, 246);
+    color:  lightseagreen;
+    font-family: "DM Serif Text", serif;
+}
+h2 {
+    color: lightseagreen;
+    font-size: 30px;
+            font-family: "Abril Fatface", serif;
+  }
+  h3 {
+    color: rgb(13, 126, 120);
+    font-size: 25px;
+             font-family: "DM Serif Text", serif;
+             margin-bottom: 2px;
+  }
+
+  p {
+    font-size: 15px;
+    font-family: "Libre Baskerville", serif;
+    margin-top: 2px;
+  }
+.caroussel {
+    width: 800px; 
+    height: 400px; 
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+.slides {
+    display: flex;
+    width: 1000%; 
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    width: 10%;
+    height: 100%;
+}
+
+.card {
+    display: flex;
+    height: 100%;
+    background-color:  rgb(233, 233, 187);
+}
+
+.imagem-capa {
+    flex: 0 0 250px; 
+}
+
+.imagem-capa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.filme-info {
+  flex-grow: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 35px;
+}
+
+
+#s1:checked ~ .slides { transform: translateX(0%); }
+#s2:checked ~ .slides { transform: translateX(-10%); }
+#s3:checked ~ .slides { transform: translateX(-20%); }
+#s4:checked ~ .slides { transform: translateX(-30%); }
+#s5:checked ~ .slides { transform: translateX(-40%); }
+#s6:checked ~ .slides { transform: translateX(-50%); }
+#s7:checked ~ .slides { transform: translateX(-60%); }
+#s8:checked ~ .slides { transform: translateX(-70%); }
+#s9:checked ~ .slides { transform: translateX(-80%); }
+#s10:checked ~ .slides { transform: translateX(-90%); }
+
+
+
+#terror-s1:checked ~ .slides { transform: translateX(0%); }
+#terror-s2:checked ~ .slides { transform: translateX(-10%); }
+#terror-s3:checked ~ .slides { transform: translateX(-20%); }
+#terror-s4:checked ~ .slides { transform: translateX(-30%); }
+#terror-s5:checked ~ .slides { transform: translateX(-40%); }
+#terror-s6:checked ~ .slides { transform: translateX(-50%); }
+#terror-s7:checked ~ .slides { transform: translateX(-60%); }
+#terror-s8:checked ~ .slides { transform: translateX(-70%); }
+#terror-s9:checked ~ .slides { transform: translateX(-80%); }
+#terror-s10:checked ~ .slides { transform: translateX(-90%); }
+
+
+#mu-s1:checked ~ .slides { transform: translateX(0%); }
+#mu-s2:checked ~ .slides { transform: translateX(-10%); }
+#mu-s3:checked ~ .slides { transform: translateX(-20%); }
+#mu-s4:checked ~ .slides { transform: translateX(-30%); }
+#mu-s5:checked ~ .slides { transform: translateX(-40%); }
+#mu-s6:checked ~ .slides { transform: translateX(-50%); }
+#mu-s7:checked ~ .slides { transform: translateX(-60%); }
+#mu-s8:checked ~ .slides { transform: translateX(-70%); }
+#mu-s9:checked ~ .slides { transform: translateX(-80%); }
+#mu-s10:checked ~ .slides { transform: translateX(-90%); }
+
+    
+#ro-s1:checked ~ .slides { transform: translateX(0%); }
+#ro-s2:checked ~ .slides { transform: translateX(-10%); }
+#ro-s3:checked ~ .slides { transform: translateX(-20%); }
+#ro-s4:checked ~ .slides { transform: translateX(-30%); }
+#ro-s5:checked ~ .slides { transform: translateX(-40%); }
+#ro-s6:checked ~ .slides { transform: translateX(-50%); }
+#ro-s7:checked ~ .slides { transform: translateX(-60%); }
+#ro-s8:checked ~ .slides { transform: translateX(-70%); }
+#ro-s9:checked ~ .slides { transform: translateX(-80%); }
+#ro-s10:checked ~ .slides { transform: translateX(-90%); }
+
+
+    
+#dra-s1:checked ~ .slides { transform: translateX(0%); }
+#dra-s2:checked ~ .slides { transform: translateX(-10%); }
+#dra-s3:checked ~ .slides { transform: translateX(-20%); }
+#dra-s4:checked ~ .slides { transform: translateX(-30%); }
+#dra-s5:checked ~ .slides { transform: translateX(-40%); }
+#dra-s6:checked ~ .slides { transform: translateX(-50%); }
+#dra-s7:checked ~ .slides { transform: translateX(-60%); }
+#dra-s8:checked ~ .slides { transform: translateX(-70%); }
+#dra-s9:checked ~ .slides { transform: translateX(-80%); }
+#dra-s10:checked ~ .slides { transform: translateX(-90%); }
+
+
+    
+#natal-s1:checked ~ .slides { transform: translateX(0%); }
+#natal-s2:checked ~ .slides { transform: translateX(-10%); }
+#natal-s3:checked ~ .slides { transform: translateX(-20%); }
+#natal-s4:checked ~ .slides { transform: translateX(-30%); }
+#natal-s5:checked ~ .slides { transform: translateX(-40%); }
+#natal-s6:checked ~ .slides { transform: translateX(-50%); }
+#natal-s7:checked ~ .slides { transform: translateX(-60%); }
+#natal-s8:checked ~ .slides { transform: translateX(-70%); }
+#natal-s9:checked ~ .slides { transform: translateX(-80%); }
+#natal-s10:checked ~ .slides { transform: translateX(-90%); }
+
+
+    
+#ani-s1:checked ~ .slides { transform: translateX(0%); }
+#ani-s2:checked ~ .slides { transform: translateX(-10%); }
+#ani-s3:checked ~ .slides { transform: translateX(-20%); }
+#ani-s4:checked ~ .slides { transform: translateX(-30%); }
+#ani-s5:checked ~ .slides { transform: translateX(-40%); }
+#ani-s6:checked ~ .slides { transform: translateX(-50%); }
+#ani-s7:checked ~ .slides { transform: translateX(-60%); }
+#ani-s8:checked ~ .slides { transform: translateX(-70%); }
+#ani-s9:checked ~ .slides { transform: translateX(-80%); }
+#ani-s10:checked ~ .slides { transform: translateX(-90%); }
+
+
+    
+#fan-s1:checked ~ .slides { transform: translateX(0%); }
+#fan-s2:checked ~ .slides { transform: translateX(-10%); }
+#fan-s3:checked ~ .slides { transform: translateX(-20%); }
+#fan-s4:checked ~ .slides { transform: translateX(-30%); }
+#fan-s5:checked ~ .slides { transform: translateX(-40%); }
+#fan-s6:checked ~ .slides { transform: translateX(-50%); }
+#fan-s7:checked ~ .slides { transform: translateX(-60%); }
+#fan-s8:checked ~ .slides { transform: translateX(-70%); }
+#fan-s9:checked ~ .slides { transform: translateX(-80%); }
+#fan-s10:checked ~ .slides { transform: translateX(-90%); }
+
+
+    
+#sus-s1:checked ~ .slides { transform: translateX(0%); }
+#sus-s2:checked ~ .slides { transform: translateX(-10%); }
+#sus-s3:checked ~ .slides { transform: translateX(-20%); }
+#sus-s4:checked ~ .slides { transform: translateX(-30%); }
+#sus-s5:checked ~ .slides { transform: translateX(-40%); }
+#sus-s6:checked ~ .slides { transform: translateX(-50%); }
+#sus-s7:checked ~ .slides { transform: translateX(-60%); }
+#sus-s8:checked ~ .slides { transform: translateX(-70%); }
+#sus-s9:checked ~ .slides { transform: translateX(-80%); }
+#sus-s10:checked ~ .slides { transform: translateX(-90%); }
+
+    
+#gue-s1:checked ~ .slides { transform: translateX(0%); }
+#gue-s2:checked ~ .slides { transform: translateX(-10%); }
+#gue-s3:checked ~ .slides { transform: translateX(-20%); }
+#gue-s4:checked ~ .slides { transform: translateX(-30%); }
+#gue-s5:checked ~ .slides { transform: translateX(-40%); }
+#gue-s6:checked ~ .slides { transform: translateX(-50%); }
+#gue-s7:checked ~ .slides { transform: translateX(-60%); }
+#gue-s8:checked ~ .slides { transform: translateX(-70%); }
+#gue-s9:checked ~ .slides { transform: translateX(-80%); }
+#gue-s10:checked ~ .slides { transform: translateX(-90%); }
+
+
+    
+#po-s1:checked ~ .slides { transform: translateX(0%); }
+#po-s2:checked ~ .slides { transform: translateX(-10%); }
+#po-s3:checked ~ .slides { transform: translateX(-20%); }
+#po-s4:checked ~ .slides { transform: translateX(-30%); }
+#po-s5:checked ~ .slides { transform: translateX(-40%); }
+#po-s6:checked ~ .slides { transform: translateX(-50%); }
+#po-s7:checked ~ .slides { transform: translateX(-60%); }
+#po-s8:checked ~ .slides { transform: translateX(-70%); }
+#po-s9:checked ~ .slides { transform: translateX(-80%); }
+#po-s10:checked ~ .slides { transform: translateX(-90%); }
+
+    
+#com-s1:checked ~ .slides { transform: translateX(0%); }
+#com-s2:checked ~ .slides { transform: translateX(-10%); }
+#com-s3:checked ~ .slides { transform: translateX(-20%); }
+#com-s4:checked ~ .slides { transform: translateX(-30%); }
+#com-s5:checked ~ .slides { transform: translateX(-40%); }
+#com-s6:checked ~ .slides { transform: translateX(-50%); }
+#com-s7:checked ~ .slides { transform: translateX(-60%); }
+#com-s8:checked ~ .slides { transform: translateX(-70%); }
+#com-s9:checked ~ .slides { transform: translateX(-80%); }
+#com-s10:checked ~ .slides { transform: translateX(-90%); }
+
+
+
+.caroussel .navi {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+}
+
+.caroussel .manual-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgb(192, 249, 246);
+    border: 2px solid rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.caroussel .manual-btn:hover{background:#fff}
+
+#s1:checked ~ .slides + .navi label[for="s1"],
+#s2:checked ~ .slides + .navi label[for="s2"],
+#s3:checked ~ .slides + .navi label[for="s3"],
+#s4:checked ~ .slides + .navi label[for="s4"],
+#s5:checked ~ .slides + .navi label[for="s5"],
+#s6:checked ~ .slides + .navi label[for="s6"],
+#s7:checked ~ .slides + .navi label[for="s7"],
+#s8:checked ~ .slides + .navi label[for="s8"],
+#s9:checked ~ .slides + .navi label[for="s9"],
+#s10:checked ~ .slides + .navi label[for="s10"]{
+    background:lightseagreen;
+}
+
+
+#terror-s1:checked ~ .slides + .navi label[for="terror-s1"],
+#terror-s2:checked ~ .slides + .navi label[for="terror-s2"],
+#terror-s3:checked ~ .slides + .navi label[for="terror-s3"],
+#terror-s4:checked ~ .slides + .navi label[for="terror-s4"],
+#terror-s5:checked ~ .slides + .navi label[for="terror-s5"],
+#terror-s6:checked ~ .slides + .navi label[for="terror-s6"],
+#terror-s7:checked ~ .slides + .navi label[for="terror-s7"],
+#terror-s8:checked ~ .slides + .navi label[for="terror-s8"],
+#terror-s9:checked ~ .slides + .navi label[for="terror-s9"],
+#terror-s10:checked ~ .slides + .navi label[for="terror-s10"]{
+    background: lightseagreen;
+}
+     
+#mu-s1:checked ~ .slides + .navi label[for="mu-s1"],
+#mu-s2:checked ~ .slides + .navi label[for="mu-s2"],
+#mu-s3:checked ~ .slides + .navi label[for="mu-s3"],
+#mu-s4:checked ~ .slides + .navi label[for="mu-s4"],
+#mu-s5:checked ~ .slides + .navi label[for="mu-s5"],
+#mu-s6:checked ~ .slides + .navi label[for="mu-s6"],
+#mu-s7:checked ~ .slides + .navi label[for="mu-s7"],
+#mu-s8:checked ~ .slides + .navi label[for="mu-s8"],
+#mu-s9:checked ~ .slides + .navi label[for="mu-s9"],
+#mu-s10:checked ~ .slides + .navi label[for="mu-s10"]{
+    background:lightseagreen;
+}  
+
+
+#ro-s1:checked ~ .slides + .navi label[for="ro-s1"],
+#ro-s2:checked ~ .slides + .navi label[for="ro-s2"],
+#ro-s3:checked ~ .slides + .navi label[for="ro-s3"],
+#ro-s4:checked ~ .slides + .navi label[for="ro-s4"],
+#ro-s5:checked ~ .slides + .navi label[for="ro-s5"],
+#ro-s6:checked ~ .slides + .navi label[for="ro-s6"],
+#ro-s7:checked ~ .slides + .navi label[for="ro-s7"],
+#ro-s8:checked ~ .slides + .navi label[for="ro-s8"],
+#ro-s9:checked ~ .slides + .navi label[for="ro-s9"],
+#ro-s10:checked ~ .slides + .navi label[for="ro-s10"]{
+    background:lightseagreen;
+}
+
+#dra-s1:checked ~ .slides + .navi label[for="dra-s1"],
+#dra-s2:checked ~ .slides + .navi label[for="dra-s2"],
+#dra-s3:checked ~ .slides + .navi label[for="dra-s3"],
+#dra-s4:checked ~ .slides + .navi label[for="dra-s4"],
+#dra-s5:checked ~ .slides + .navi label[for="dra-s5"],
+#dra-s6:checked ~ .slides + .navi label[for="dra-s6"],
+#dra-s7:checked ~ .slides + .navi label[for="dra-s7"],
+#dra-s8:checked ~ .slides + .navi label[for="dra-s8"],
+#dra-s9:checked ~ .slides + .navi label[for="dra-s9"],
+#dra-s10:checked ~ .slides + .navi label[for="dra-s10"]{
+    background:lightseagreen;
+}
+
+#natal-s1:checked ~ .slides + .navi label[for="natal-s1"],
+#natal-s2:checked ~ .slides + .navi label[for="natal-s2"],
+#natal-s3:checked ~ .slides + .navi label[for="natal-s3"],
+#natal-s4:checked ~ .slides + .navi label[for="natal-s4"],
+#natal-s5:checked ~ .slides + .navi label[for="natal-s5"],
+#natal-s6:checked ~ .slides + .navi label[for="natal-s6"],
+#natal-s7:checked ~ .slides + .navi label[for="natal-s7"],
+#natal-s8:checked ~ .slides + .navi label[for="natal-s8"],
+#natal-s9:checked ~ .slides + .navi label[for="natal-s9"],
+#natal-s10:checked ~ .slides + .navi label[for="natal-s10"]{
+    background:lightseagreen;
+}
+
+#ani-s1:checked ~ .slides + .navi label[for="ani-s1"],
+#ani-s2:checked ~ .slides + .navi label[for="ani-s2"],
+#ani-s3:checked ~ .slides + .navi label[for="ani-s3"],
+#ani-s4:checked ~ .slides + .navi label[for="ani-s4"],
+#ani-s5:checked ~ .slides + .navi label[for="ani-s5"],
+#ani-s6:checked ~ .slides + .navi label[for="ani-s6"],
+#ani-s7:checked ~ .slides + .navi label[for="ani-s7"],
+#ani-s8:checked ~ .slides + .navi label[for="ani-s8"],
+#ani-s9:checked ~ .slides + .navi label[for="ani-s9"],
+#ani-s10:checked ~ .slides + .navi label[for="ani-s10"]{
+    background:lightseagreen;
+}
+
+#fan-s1:checked ~ .slides + .navi label[for="fan-s1"],
+#fan-s2:checked ~ .slides + .navi label[for="fan-s2"],
+#fan-s3:checked ~ .slides + .navi label[for="fan-s3"],
+#fan-s4:checked ~ .slides + .navi label[for="fan-s4"],
+#fan-s5:checked ~ .slides + .navi label[for="fan-s5"],
+#fan-s6:checked ~ .slides + .navi label[for="fan-s6"],
+#fan-s7:checked ~ .slides + .navi label[for="fan-s7"],
+#fan-s8:checked ~ .slides + .navi label[for="fan-s8"],
+#fan-s9:checked ~ .slides + .navi label[for="fan-s9"],
+#fan-s10:checked ~ .slides + .navi label[for="fan-s10"]{
+    background:lightseagreen;
+}
+
+#sus-s1:checked ~ .slides + .navi label[for="sus-s1"],
+#sus-s2:checked ~ .slides + .navi label[for="sus-s2"],
+#sus-s3:checked ~ .slides + .navi label[for="sus-s3"],
+#sus-s4:checked ~ .slides + .navi label[for="sus-s4"],
+#sus-s5:checked ~ .slides + .navi label[for="sus-s5"],
+#sus-s6:checked ~ .slides + .navi label[for="sus-s6"],
+#sus-s7:checked ~ .slides + .navi label[for="sus-s7"],
+#sus-s8:checked ~ .slides + .navi label[for="sus-s8"],
+#sus-s9:checked ~ .slides + .navi label[for="sus-s9"],
+#sus-s10:checked ~ .slides + .navi label[for="sus-s10"]{
+    background:lightseagreen;
+}
+
+#gue-s1:checked ~ .slides + .navi label[for="gue-s1"],
+#gue-s2:checked ~ .slides + .navi label[for="gue-s2"],
+#gue-s3:checked ~ .slides + .navi label[for="gue-s3"],
+#gue-s4:checked ~ .slides + .navi label[for="gue-s4"],
+#gue-s5:checked ~ .slides + .navi label[for="gue-s5"],
+#gue-s6:checked ~ .slides + .navi label[for="gue-s6"],
+#gue-s7:checked ~ .slides + .navi label[for="gue-s7"],
+#gue-s8:checked ~ .slides + .navi label[for="gue-s8"],
+#gue-s9:checked ~ .slides + .navi label[for="gue-s9"],
+#gue-s10:checked ~ .slides + .navi label[for="gue-s10"]{
+    background:lightseagreen;
+}
+
+#po-s1:checked ~ .slides + .navi label[for="po-s1"],
+#po-s2:checked ~ .slides + .navi label[for="po-s2"],
+#po-s3:checked ~ .slides + .navi label[for="po-s3"],
+#po-s4:checked ~ .slides + .navi label[for="po-s4"],
+#po-s5:checked ~ .slides + .navi label[for="po-s5"],
+#po-s6:checked ~ .slides + .navi label[for="po-s6"],
+#po-s7:checked ~ .slides + .navi label[for="po-s7"],
+#po-s8:checked ~ .slides + .navi label[for="po-s8"],
+#po-s9:checked ~ .slides + .navi label[for="po-s9"],
+#po-s10:checked ~ .slides + .navi label[for="po-s10"]{
+    background:lightseagreen;
+}
+#com-s1:checked ~ .slides + .navi label[for="com-s1"],
+#com-s2:checked ~ .slides + .navi label[for="com-s2"],
+#com-s3:checked ~ .slides + .navi label[for="com-s3"],
+#com-s4:checked ~ .slides + .navi label[for="com-s4"],
+#com-s5:checked ~ .slides + .navi label[for="com-s5"],
+#com-s6:checked ~ .slides + .navi label[for="com-s6"],
+#com-s7:checked ~ .slides + .navi label[for="com-s7"],
+#com-s8:checked ~ .slides + .navi label[for="com-s8"],
+#com-s9:checked ~ .slides + .navi label[for="com-s9"],
+#com-s10:checked ~ .slides + .navi label[for="com-s10"]{
+    background:lightseagreen;
+}
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: lightseagreen;
+            padding: 15px;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color:  rgb(233, 233, 187);
+        }
+
+        
+        section {
+            padding: 50px 20px;
+            height: 600px;
+            scroll-margin-top: 90px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        #acao {
+            background-color: rgb(192, 249, 246);
+        }
+
+        #terror {
+            background-color: rgb(192, 249, 246);
+        }
+
+        #musical {
+            background-color: rgb(192, 249, 246);
+        }
+        #romance {
+            background-color: rgb(192, 249, 246);
+        }
+        #drama {
+            background-color: rgb(192, 249, 246);
+        }
+        #natal {
+            background-color: rgb(192, 249, 246);
+        }
+        #animacao {
+            background-color: rgb(192, 249, 246);
+        }
+        #fantasia {
+            background-color: rgb(192, 249, 246);
+        }
+        #suspense {
+            background-color: rgb(192, 249, 246);
+        }
+        #guerra {
+            background-color: rgb(192, 249, 246);
+        }
+        #policial {
+            background-color: rgb(192, 249, 246);
+        }
+        #comedia {
+            background-color: rgb(192, 249, 246);
+        }
+        .botao-compra {
+    
+    background-color: lightseagreen; 
+    color: white; 
+    padding: 10px 10px; 
+    text-align: center;
+    
+    text-decoration: none;
+    border-radius: 5px; 
+    font-family: "Libre Baskerville", serif; 
+    font-size: 14px;
+}
+
+.botao-compra:hover {
+    background-color: rgb(13, 126, 120); 
+}
+
+       
+    </style>
+</head>
+
+<body>
+
+  
+    <nav>
+        <a href="#acao">Ação</a>
+        <a href="#terror">Terror</a>
+        <a href="#musical">Musicais</a>
+        <a href="#romance">Romance</a>
+        <a href="#drama">Drama</a>
+        <a href="#suspense">Suspense</a>
+         <a href="#policial">Policial</a>
+        <a href="#guerra">Guerra</a> 
+        <a href="#fantasia">Fantasia</a>
+        <a href="#animacao">Animação</a>
+        <a href="#comedia">Comédia</a>
+        <a href="#natal">Natal</a>
+    </nav>
+
+    <section id="acao">
+        <h2>Ação</h2>
+       
+            <div class="caroussel">
+    
+        <input type="radio" name="slider" id="s1" checked>
+        <input type="radio" name="slider" id="s2">
+        <input type="radio" name="slider" id="s3">
+        <input type="radio" name="slider" id="s4">
+        <input type="radio" name="slider" id="s5">
+        <input type="radio" name="slider" id="s6">
+        <input type="radio" name="slider" id="s7">
+        <input type="radio" name="slider" id="s8">
+        <input type="radio" name="slider" id="s9">
+        <input type="radio" name="slider" id="s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://images.justwatch.com/poster/338571996/s718/tropa-de-elite.jpg" alt="Tropa de Elite 1">
+                </div>
+                <div class="filme-info">
+                    <h3>Tropa de Elite </h3>
+                    <p>2007</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                        <p> O capitão Nascimento, do BOPE, enfrenta o avanço do tráfico de 
+                        drogas no Rio de Janeiro enquanto procura um substituto para liderar a tropa. O filme mostra a realidade dura das operações policiais, 
+                        corrupção e violência urbana.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 5,0</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://image.tmdb.org/t/p/original/kdFxNutPxeF6vfgZtpi5r9swGDf.jpg" alt="Tropa de Elite 2">
+                </div>
+                <div class="filme-info">
+                    <h3>Tropa de Elite 2</h3>
+                    <p>2010</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;" >
+                        Sinopse </p>
+                       <p> Agora promovido a subsecretário de Segurança Pública, Nascimento se depara com um inimigo ainda mais perigoso: a corrupção dentro do próprio sistema. O filme aprofunda a crítica às relações entre crime organizado, política e poder.
+                    </p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 5,0</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://cinemaweb.com.br/wp-content/uploads/2024/06/poster-missao-impossivel-1996.jpg" alt="Missão Impossível">
+                </div>
+                <div class="filme-info">
+                    <h3>Missão Impossível</h3>
+                    <p>1996</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                        Sinopse </p>
+                       <p> Ethan Hunt é acusado injustamente de trair sua equipe durante uma missão secreta. Perseguido pela própria agência, ele precisa descobrir quem o incriminou e provar sua inocência em uma trama cheia de espionagem e ação.
+                    </p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://play-lh.googleusercontent.com/b0bqoD27ib25NwPutF8Kf740iiFQ53CKUz27VBQkCQtvSfhdWQtb8vwFxxn-SzI-5ZATXXkDwf2qPODkNQ" alt="Batman e o Cavaleiro das Trevas">
+                </div>
+                <div class="filme-info">
+                    <h3>Batman - O Cavaleiro Das Trevas</h3>
+                    <p >2008</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                        Sinopse </p>
+                     <p>  Batman enfrenta o Coringa, um criminoso que deseja espalhar o caos em Gotham. O confronto coloca à prova os limites morais do herói e transforma a cidade em um campo de batalha psicológico.
+                    </p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,7</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://ingresso-a.akamaihd.net/img/cinema/cartaz/9822-cartaz.jpg" alt="Mad Max 1979">
+                </div>
+                <div class="filme-info">
+                    <h3>Mad Max</h3>
+                    <p>1979</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                        Sinopse
+                        </p>
+                        <p>Em um futuro marcado pelo colapso da ordem social, o policial Max Rockatansky luta para sobreviver enquanto enfrenta gangues violentas nas estradas de um mundo sem lei.
+                    </p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://m.media-amazon.com/images/M/MV5BZDJkNzQ2ZGMtZmI5YS00NzUxLThmNGEtZmE2OWY0MzE1NGM3XkEyXkFqcGc@._V1_.jpg" alt="Mad Max 2015">
+                </div>
+                <div class="filme-info">
+                    <h3>Mad Max: Estrada da Fúria </h3>
+                    <p >2015</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                        Sinopse
+                        </p>
+                        <p>Em um deserto pós-apocalíptico, Max se une à Imperatriz Furiosa em uma fuga contra um tirano cruel. A jornada se transforma em uma luta intensa por liberdade, sobrevivência e redenção.
+                    </p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/pictures/23/05/16/22/53/0156803.jpg" alt="Velozes e Furiosos">
+                </div>
+                <div class="filme-info">
+                    <h3>Velozes & Furiosos 10</h3>
+                    <p>2023</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                        Sinopse
+                        </p>
+                        <p>Dominic Toretto e sua família enfrentam o mais perigoso inimigo de sua trajetória. A trama envolve vingança, passado e lealdade, levando a equipe a uma batalha global repleta de ação.
+                    </p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/medias/nmedia/18/87/90/23/19962722.jpg" alt="Percy Jackson e o Ladrão de Raios">
+                </div>
+                <div class="filme-info">
+                    <h3>Percy Jackson e o Ladrão de Raios</h3>
+                    <p>2010</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                        Sinopse
+                        </p>
+                        <p> Percy Jackson é um adolescente que descobre ser um semideus, filho de Poseidon. Acusado de roubar o raio-mestre de Zeus, ele embarca em uma missão perigosa para recuperar o objeto, provar sua inocência e impedir uma guerra entre os deuses do Olimpo. Durante a jornada, Percy enfrenta monstros da mitologia grega e aprende a aceitar seu verdadeiro destino.
+
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/pictures/16/06/22/00/19/008711.jpg" alt="Esquadrão Suicida 1">
+                </div>
+                <div class="filme-info">
+                    <h3>Esquadrão Suicida 1</h3>
+                    <p>2016</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                        Sinopse
+                        </p>
+                        <p>O governo dos Estados Unidos forma uma equipe secreta composta por criminosos perigosos, obrigados a realizar missões quase impossíveis em troca de redução de pena. Liderados por Amanda Waller, personagens como Arlequina e Pistoleiro precisam enfrentar uma ameaça sobrenatural, mesmo sem confiar uns nos outros.
+
+</p>
+                                  <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,3</p>
+                                  <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://m.media-amazon.com/images/S/pv-target-images/18efffd4aca64a1151944ee7dbf591d9cfcc150d39988c03d7312f8be7a53f23.jpg" alt="Esquadrão Suicida 2">
+                </div>
+                <div class="filme-info">
+                    <h3>Esquadrão Suicida 2</h3>
+                    <p>2021</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                        Sinopse
+                        </p>
+                        <p>Nesta nova versão, um grupo diferente de vilões é enviado a uma missão na ilha de Corto Maltese para destruir um projeto secreto. O filme mistura ação violenta, humor irreverente e personagens excêntricos, mostrando que a maioria dos membros da equipe dificilmente sobreviverá à missão.</p>  
+                          <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,8</p>
+                          <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="s1" class="manual-btn"></label>
+        <label for="s2" class="manual-btn"></label>
+        <label for="s3" class="manual-btn"></label>
+        <label for="s4" class="manual-btn"></label>
+        <label for="s5" class="manual-btn"></label>
+        <label for="s6" class="manual-btn"></label>
+        <label for="s7" class="manual-btn"></label>
+        <label for="s8" class="manual-btn"></label>
+        <label for="s9" class="manual-btn"></label>
+        <label for="s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+
+    </section>
+
+    <section id="terror">
+        <h2>Terror</h2>
+      
+        
+       
+        <div class="caroussel">
+     
+            <input type="radio" name="terror-slider" id="terror-s1" checked>
+            <input type="radio" name="terror-slider" id="terror-s2">
+            <input type="radio" name="terror-slider" id="terror-s3">
+            <input type="radio" name="terror-slider" id="terror-s4">
+            <input type="radio" name="terror-slider" id="terror-s5">
+            <input type="radio" name="terror-slider" id="terror-s6">
+            <input type="radio" name="terror-slider" id="terror-s7">
+            <input type="radio" name="terror-slider" id="terror-s8">
+            <input type="radio" name="terror-slider" id="terror-s9">
+            <input type="radio" name="terror-slider" id="terror-s10">
+          
+
+            <div class="slides">
+                
+                <div class="slide"><div class="card">
+                    <div class="imagem-capa">
+                        <img src="https://br.web.img3.acsta.net/c_310_420/pictures/14/10/10/19/21/152595.jpg">
+                    </div>
+                    <div class="filme-info">
+                        <h3>O Iluminado</h3>
+                        <p>1980</p>
+                        <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                            Sinopse 
+                          </p> 
+                           <p>Jack Torrance aceita trabalhar como zelador de um hotel isolado durante o inverno e se muda para lá com a esposa e o filho. Influenciado por forças sobrenaturais e pelo isolamento, Jack começa a perder a sanidade, colocando sua família em perigo.
+
+
+                        </p>
+                        <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                        <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                    </div>
+                </div>
+            </div>
+                <div class="slide">
+                    <div class="card">
+                        <div class="imagem-capa">
+                            <img src="https://br.web.img3.acsta.net/c_310_420/pictures/22/06/10/22/14/4741385.jpg">
+                        </div><div class="filme-info">
+                            <h3>Marcas da Maldição</h3>
+                            <p>2012</p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                                Sinopse
+                                </p>
+                                <p>
+                            Um escritor especializado em crimes reais descobre filmes caseiros perturbadores que revelam assassinatos de famílias inteiras. Ao investigar, ele acaba despertando uma entidade maligna ligada a mortes brutais, colocando sua própria família em risco.
+                            </p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 2,9</p>
+                            <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="card">
+                        <div class="imagem-capa">
+                            <img src="https://br.web.img3.acsta.net/c_310_420/pictures/210/166/21016629_2013062820083878.jpg">
+                        </div><div class="filme-info">
+                            <h3>Invocação do Mal </h3>
+                            <p>2013</p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                                Sinopse
+                                </p>
+                                <p>Os investigadores paranormais Ed e Lorraine Warren ajudam uma família aterrorizada por uma presença maligna em uma fazenda isolada. Conforme os eventos se intensificam, o casal enfrenta um dos casos mais assustadores de suas carreiras.
+
+
+                            </p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                            <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="card">
+                        <div class="imagem-capa">
+                            <img src="https://br.web.img2.acsta.net/c_310_420/pictures/16/04/18/20/43/025084.jpg">
+                        </div><div class="filme-info">
+                            <h3>Invocação do Mal 2</h3>
+                            <p>2016</p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                                Sinopse
+                                </p>
+                                <p>Os Warren viajam até Londres para investigar eventos paranormais que envolvem uma família atormentada por um espírito maligno. O caso do poltergeist de Enfield se torna um grande desafio emocional e espiritual para o casal.
+
+
+                            </p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                            <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="card">
+                        <div class="imagem-capa">
+                            <img src="https://br.web.img2.acsta.net/c_310_420/pictures/20/08/14/17/35/2504537.jpg">
+                        </div><div class="filme-info">
+                            <h3>Invocação do Mal 3: A Ordem do Demônio</h3>
+                            <p>2021</p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                                Sinopse
+                                </p>
+                                <p>Pela primeira vez, Ed e Lorraine Warren investigam um assassinato em que o acusado alega possessão demoníaca como defesa. O caso envolve uma entidade poderosa e um ritual oculto perigoso.
+
+
+                            </p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,9</p>
+                            <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                        </div></div></div>
+                <div class="slide">
+                    <div class="card">
+                        <div class="imagem-capa">
+                            <img src="https://br.web.img3.acsta.net/c_310_420/img/28/7d/287dbd3c843903f3519952c0af589baf.jpg" >
+                        </div><div class="filme-info">
+                            <h3>Invocação do Mal 4: O Último Ritual</h3>
+                            <p>2025</p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                                Sinopse 
+                                </p>
+                                <p>Anunciado como o desfecho da história dos Warren, o filme deve abordar um último e perigoso caso sobrenatural enfrentado pelo casal, colocando fim à saga principal da franquia.
+
+                            </p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,7</p>
+                            <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                        </div></div></div>
+
+                <div class="slide">
+                    <div class="card">
+                        <div class="imagem-capa">
+                            <img src="https://br.web.img3.acsta.net/c_310_420/pictures/17/03/30/22/44/345288.jpg" >
+                        </div><div class="filme-info">
+                            <h3>It - A Coisa</h3>
+                            <p>2017</p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                                Sinopse </p>
+                                <p>
+                                    Um grupo de crianças enfrenta uma entidade maligna que surge a cada 27 anos na cidade de Derry, assumindo a forma de um palhaço chamado Pennywise, que se alimenta do medo.
+                            </p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                            <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                        </div></div></div>
+
+                <div class="slide">
+                    <div class="card">
+                        <div class="imagem-capa">
+                            <img src="https://br.web.img3.acsta.net/c_310_420/pictures/19/08/14/16/00/5320567.jpg">
+                        </div><div class="filme-info">
+                            <h3>It - Capítulo 2</h3>
+                            <p>2019</p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                                Sinopse
+                                </p>
+                                <p>
+
+                                Já adultos, os integrantes do Clube dos Perdedores retornam a Derry para enfrentar Pennywise mais uma vez, encerrando o ciclo de terror iniciado na infância.
+
+
+                            </p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,7</p>
+                            <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                        </div></div></div>
+                <div class="slide">
+                    <div class="card">
+                        <div class="imagem-capa">
+                            <img src="https://br.web.img3.acsta.net/c_310_420/pictures/18/07/18/21/53/1348208.jpg" >
+                        </div><div class="filme-info">
+                            <h3>A Freira</h3>
+                            <p>2018</p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                                Sinopse
+                                </p>
+                                <p>Um padre e uma noviça investigam a morte misteriosa de uma freira em um convento isolado na Romênia, onde descobrem a presença de uma entidade demoníaca conhecida como Valak.
+                            </p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,3</p>
+                            <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                        </div></div></div>
+                <div class="slide">
+                    <div class="card">
+                        <div class="imagem-capa">
+                            <img src="https://br.web.img2.acsta.net/c_310_420/pictures/23/07/11/23/06/0833684.jpg" >
+                        </div><div class="filme-info">
+                            <h3> A Freira 2 </h3>
+                            <p>2023</p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">
+                                Sinopse </p>
+                                <p>A história acompanha mais uma vez a Irmã Irene, agora confrontando o retorno de Valak em novos eventos aterrorizantes, enquanto o mal se espalha por diferentes regiões da Europa.
+                            </p>
+                            <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,2</p>
+                            <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                        </div></div></div>
+                  </div>
+
+            <div class="navi">
+                <label for="terror-s1" class="manual-btn"></label>
+                <label for="terror-s2" class="manual-btn"></label>
+                <label for="terror-s3" class="manual-btn"></label>
+                <label for="terror-s4" class="manual-btn"></label>
+                <label for="terror-s5" class="manual-btn"></label>
+                <label for="terror-s6" class="manual-btn"></label>
+                <label for="terror-s7" class="manual-btn"></label>
+                <label for="terror-s8" class="manual-btn"></label>
+                <label for="terror-s9" class="manual-btn"></label>
+                <label for="terror-s10" class="manual-btn"></label>
+               
+            </div>
+        </div>
+
+    </section>
+
+    <section id="musical">
+        <h2>Musicais</h2>
+        
+                <div class="caroussel">
+    
+        <input type="radio" name="mu-slider" id="mu-s1" checked>
+        <input type="radio" name="mu-slider" id="mu-s2">
+        <input type="radio" name="mu-slider" id="mu-s3">
+        <input type="radio" name="mu-slider" id="mu-s4">
+        <input type="radio" name="mu-slider" id="mu-s5">
+        <input type="radio" name="mu-slider" id="mu-s6">
+        <input type="radio" name="mu-slider" id="mu-s7">
+        <input type="radio" name="mu-slider" id="mu-s8">
+        <input type="radio" name="mu-slider" id="mu-s9">
+        <input type="radio" name="mu-slider" id="mu-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://m.media-amazon.com/images/M/MV5BMGM2YzVhNDYtNWIxOS00M2IxLTk1MzMtYzM5NjNkODQxZDU0XkEyXkFqcGc@._V1_.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Wicked</h3>
+                    <p>2024</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>A história mostra os acontecimentos anteriores a O Mágico de Oz, focando na amizade entre Elphaba, uma jovem incompreendida por sua pele verde, e Glinda, uma estudante popular. Ao longo da trama, Elphaba começa a trilhar o caminho que a levará a se tornar a Bruxa Má do Oeste, enquanto temas como preconceito, poder e escolhas morais são explorados.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,9</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://ingresso-a.akamaihd.net/prd/img/movie/wicked-parte-2/59edf70f-92f4-4be7-a8b2-fdfb11d64bcc.webp" >
+                </div>
+                <div class="filme-info">
+                    <h3>Wicked: Parte II</h3>
+                    <p>2025</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>A continuação acompanha as consequências das decisões tomadas por Elphaba e Glinda. A amizade entre elas é colocada à prova enquanto a história se conecta diretamente aos eventos de O Mágico de Oz, aprofundando conflitos políticos, pessoais e emocionais.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,8</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/8/83/Hamilton-poster.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Hamilton</h3>
+                    <p>2020</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>O musical conta a história de Alexander Hamilton, um dos pais fundadores dos Estados Unidos, desde sua origem humilde até sua influência política. A narrativa é apresentada por meio de músicas que misturam hip-hop, R&B e teatro clássico, abordando ambição, poder, legado e história.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/92/78/34/20217482.jpg">
+                </div>
+                <div class="filme-info">
+                    <h3>A Noviça Rebelde</h3>
+                    <p>1965</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Maria é uma jovem noviça enviada para trabalhar como governanta na casa do rígido Capitão Von Trapp, cuidando de seus sete filhos. Aos poucos, a música e o afeto transformam a família, enquanto o contexto da ascensão do nazismo ameaça mudar suas vidas.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/92/78/22/20217422.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Grease - Nos Tempos da Brilhantina</h3>
+                    <p>1978</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Ambientado nos anos 1950, o filme mostra o romance entre Danny e Sandy, que se reencontram após um amor de verão. Na escola, eles enfrentam diferenças de comportamento e pressão social, embalados por música, dança e juventude.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/92/81/00/20218810.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Fantasma da Ópera </h3>
+                    <p>2004</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Em um teatro de ópera em Paris, uma jovem cantora chamada Christine passa a ser orientada por uma figura misteriosa conhecida como o Fantasma. Obcecado por ela, o Fantasma vive escondido enquanto um triângulo amoroso se forma, envolvendo amor, obsessão e tragédia.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/91/37/92/20142319.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Dirty Dancing - Ritmo Quente</h3>
+                    <p>1987</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Durante as férias de verão, Baby conhece Johnny, um instrutor de dança, e se envolve em aulas secretas de dança. O relacionamento entre eles desafia normas sociais e transforma a vida da jovem, através da música e da dança.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/17/11/14/20/38/1278231.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Rei do Show</h3>
+                    <p>2017</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Inspirado na história de P. T. Barnum, o filme acompanha a criação de um espetáculo que celebra as diferenças e a diversidade. Entre ambição, sucesso e conflitos pessoais, o musical transmite mensagens sobre aceitação, sonhos e identidade.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://m.media-amazon.com/images/M/MV5BNDU3YzQ3YzItZmU0ZC00Y2IyLWFhY2MtN2M5MTMwZmNjYzgwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Mamma Mia! - O Filme</h3>
+                    <p>2008</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Sophie está prestes a se casar e deseja descobrir quem é seu verdadeiro pai. Para isso, convida três homens do passado de sua mãe para a ilha grega onde vivem. A história é embalada pelos sucessos da banda ABBA, com humor, romance e música.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/pictures/18/05/07/17/23/0424787.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Mamma Mia! Lá Vamos Nós de Novo</h3>
+                    <p>2018</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>A sequência alterna entre o passado e o presente, mostrando a juventude de Donna e os desafios enfrentados por Sophie após a morte da mãe. O musical celebra amizade, escolhas, família e amor, novamente com canções do ABBA.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="mu-s1" class="manual-btn"></label>
+        <label for="mu-s2" class="manual-btn"></label>
+        <label for="mu-s3" class="manual-btn"></label>
+        <label for="mu-s4" class="manual-btn"></label>
+        <label for="mu-s5" class="manual-btn"></label>
+        <label for="mu-s6" class="manual-btn"></label>
+        <label for="mu-s7" class="manual-btn"></label>
+        <label for="mu-s8" class="manual-btn"></label>
+        <label for="mu-s9" class="manual-btn"></label>
+        <label for="mu-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+    </section>
+
+    
+    <section id="romance">
+        <h2>Romance</h2>
+      
+
+         <div class="caroussel">
+    
+        <input type="radio" name="slider" id="ro-s1" checked>
+        <input type="radio" name="slider" id="ro-s2">
+        <input type="radio" name="slider" id="ro-s3">
+        <input type="radio" name="slider" id="ro-s4">
+        <input type="radio" name="slider" id="ro-s5">
+        <input type="radio" name="slider" id="ro-s6">
+        <input type="radio" name="slider" id="ro-s7">
+        <input type="radio" name="slider" id="ro-s8">
+        <input type="radio" name="slider" id="ro-s9">
+        <input type="radio" name="slider" id="ro-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://indika.tv/images/filmes10/500-Dias-com-Ela.jpeg" >
+                </div>
+                <div class="filme-info">
+                    <h3>(500) Dias com Ela</h3>
+                    <p>2009</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Tom é um jovem romântico que acredita no amor verdadeiro e se apaixona por Summer, uma mulher que não acredita em relacionamentos duradouros. O filme mostra os altos e baixos da relação ao longo de 500 dias, explorando expectativas, frustrações e amadurecimento emocional.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/22/08/09/21/09/3949781.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Continência ao Amor</h3>
+                    <p>2022</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Cassie, uma cantora em início de carreira, e Luke, um fuzileiro naval, decidem se casar por conveniência para obter benefícios militares. Com o tempo, o relacionamento falso começa a se transformar em um sentimento real, colocando amor e dever à prova.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,9</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/17/02/09/16/34/449299.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Moonlight: Sob a Luz do Luar</h3>
+                    <p>2016</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>: A história acompanha três fases da vida de Chiron, um jovem negro que cresce em uma comunidade pobre de Miami. O filme aborda identidade, sexualidade, solidão e autoconhecimento de forma sensível e profunda.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,9</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/19/10/29/15/15/3552774.jpg">
+                </div>
+                <div class="filme-info">
+                    <h3>Adoráveis Mulheres</h3>
+                    <p>2019</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Durante e após a Guerra Civil Americana, quatro irmãs crescem enfrentando desafios como amadurecimento, amor, perdas e independência. A narrativa destaca a força feminina, os laços familiares e a busca pelos próprios sonhos.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/pictures/18/07/27/13/53/2854483.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Para Todos os Garotos que Já Amei</h3>
+                    <p>2018</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Lara Jean vê sua vida virar de cabeça para baixo quando cartas de amor secretas que ela escreveu são enviadas aos antigos crushes. A situação a leva a um relacionamento inesperado e a descobertas sobre amor e autoconfiança.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/pictures/20/01/27/10/25/5599609.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Para Todos Os Garotos: PS. Ainda Amo Você </h3>
+                    <p>2020</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Agora em um relacionamento real, Lara Jean precisa lidar com ciúmes, inseguranças e a chegada de um antigo amor de seu passado, aprendendo que o amor verdadeiro também exige maturidade.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,9</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/pictures/21/01/20/10/27/2398485.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Para Todos os Garotos 3: Agora e Para Sempre</h3>
+                    <p>2021</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Prestes a se formar, Lara Jean enfrenta decisões importantes sobre futuro, faculdade e relacionamento, questionando se o amor pode resistir às mudanças da vida adulta.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐4,0</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/16/09/21/10/07/005840.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Blue Jay</h3>
+                    <p>2016</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <P>Dois antigos namorados se reencontram por acaso após muitos anos e passam um dia juntos relembrando o passado. A conversa íntima revela nostalgias, feridas emocionais e reflexões sobre escolhas e sentimentos não resolvidos.
+
+</P>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/90/67/52/20107757.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>10 Coisas que Eu Odeio em Você</h3>
+                    <p>1999</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Bianca só pode namorar se sua irmã mais velha, Kat, também namorar. Para resolver isso, um plano é criado para que Patrick tente conquistar Kat, mas sentimentos reais acabam surgindo em meio à confusão.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/01/04/19871068.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Como Perder um Homem em 10 Dias</h3>
+                    <p>2003</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Andie, uma jornalista, decide escrever uma matéria tentando fazer um homem se afastar em 10 dias, enquanto Ben aposta que consegue fazer uma mulher se apaixonar no mesmo período. Nenhum dos dois imagina que o jogo vai se transformar em amor verdadeiro.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="ro-s1" class="manual-btn"></label>
+        <label for="ro-s2" class="manual-btn"></label>
+        <label for="ro-s3" class="manual-btn"></label>
+        <label for="ro-s4" class="manual-btn"></label>
+        <label for="ro-s5" class="manual-btn"></label>
+        <label for="ro-s6" class="manual-btn"></label>
+        <label for="ro-s7" class="manual-btn"></label>
+        <label for="ro-s8" class="manual-btn"></label>
+        <label for="ro-s9" class="manual-btn"></label>
+        <label for="ro-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+    </section>
+
+    <section id="drama">
+        <h2>Drama</h2>
+        
+                <div class="caroussel">
+    
+        <input type="radio" name="slider" id="dra-s1" checked>
+        <input type="radio" name="slider" id="dra-s2">
+        <input type="radio" name="slider" id="dra-s3">
+        <input type="radio" name="slider" id="dra-s4">
+        <input type="radio" name="slider" id="dra-s5">
+        <input type="radio" name="slider" id="dra-s6">
+        <input type="radio" name="slider" id="dra-s7">
+        <input type="radio" name="slider" id="dra-s8">
+        <input type="radio" name="slider" id="dra-s9">
+        <input type="radio" name="slider" id="dra-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/91/66/66/20156966.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>À Espera de um Milagre</h3>
+                    <p>1999</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Ambientado no corredor da morte de uma prisão nos Estados Unidos, o filme acompanha Paul Edgecomb, um carcereiro que conhece John Coffey, um homem condenado injustamente que possui um dom sobrenatural. A convivência entre eles revela histórias marcantes sobre compaixão, injustiça e humanidade.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,7</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://upload.wikimedia.org/wikipedia/pt/c/c0/ForrestGumpPoster.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Forrest Gump - O Contador de Histórias</h3>
+                    <p>1994</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Forrest Gump é um homem simples, de bom coração e com limitações intelectuais, que acaba participando de diversos momentos importantes da história dos Estados Unidos ao longo de sua vida, sempre guiado pelo amor, pela amizade e pela perseverança.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,7</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/86/96/34/20028591.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>À Procura da Felicidade</h3>
+                    <p>2006</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Chris Gardner enfrenta dificuldades extremas ao tentar criar seu filho sozinho enquanto luta contra a pobreza. Mesmo sem moradia fixa, ele não desiste de alcançar uma vida melhor, mostrando a importância da determinação e da esperança.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/210/432/21043224_20130923202123729.jpg">
+                </div>
+                <div class="filme-info">
+                    <h3>O Pianista</h3>
+                    <p>2002</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>O filme retrata a história real de Władysław Szpilman, um pianista judeu que luta para sobreviver durante a ocupação nazista na Polônia na Segunda Guerra Mundial, enfrentando perdas, isolamento e medo constantes.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/90/95/96/20122166.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Clube da Luta</h3>
+                    <p>1999</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um homem insatisfeito com sua vida conhece um carismático vendedor de sabonetes e, juntos, criam um clube secreto que rapidamente foge do controle, revelando reflexões profundas sobre identidade, consumo e alienação.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/17/11/28/18/32/3262971.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Extraordinário</h3>
+                    <p>2017</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;"> Sinopse</p>
+                    <p>Auggie Pullman é um menino com uma condição facial rara que começa a frequentar a escola regular pela primeira vez. O filme aborda temas como empatia, respeito às diferenças e convivência social.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/36/77/20028823.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Histórias Cruzadas</h3>
+                    <p>2011</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Durante a década de 1960, no sul dos Estados Unidos, mulheres negras que trabalham como empregadas domésticas compartilham suas vivências com uma jovem escritora, denunciando o racismo e a desigualdade social da época.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/87/33/37/20028712.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Cisne Negro </h3>
+                    <p>2010</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Nina é uma bailarina dedicada que conquista o papel principal em uma importante produção de O Lago dos Cisnes. A busca pela perfeição a leva a um intenso conflito psicológico, colocando em risco sua saúde mental.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/82/34/20028625.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3> O Menino do Pijama Listrado</h3>
+                    <p>2008</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>A amizade improvável entre dois meninos separados por uma cerca durante a Segunda Guerra Mundial revela, de forma sensível e trágica, os horrores do Holocausto.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/15/18/20028633.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Uma Mente Brilhante</h3>
+                    <p>2001</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>O filme conta a história de John Nash, um matemático genial que alcança grande sucesso acadêmico enquanto enfrenta a esquizofrenia, mostrando sua luta pessoal, suas conquistas e a importância do apoio familiar.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="dra-s1" class="manual-btn"></label>
+        <label for="dra-s2" class="manual-btn"></label>
+        <label for="dra-s3" class="manual-btn"></label>
+        <label for="dra-s4" class="manual-btn"></label>
+        <label for="dra-s5" class="manual-btn"></label>
+        <label for="dra-s6" class="manual-btn"></label>
+        <label for="dra-s7" class="manual-btn"></label>
+        <label for="dra-s8" class="manual-btn"></label>
+        <label for="dra-s9" class="manual-btn"></label>
+        <label for="dra-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+    </section>
+
+    <section id="suspense">
+        <h2>Suspense</h2>
+                <div class="caroussel">
+    
+        <input type="radio" name="slider" id="sus-s1" checked>
+        <input type="radio" name="slider" id="sus-s2">
+        <input type="radio" name="slider" id="sus-s3">
+        <input type="radio" name="slider" id="sus-s4">
+        <input type="radio" name="slider" id="sus-s5">
+        <input type="radio" name="slider" id="sus-s6">
+        <input type="radio" name="slider" id="sus-s7">
+        <input type="radio" name="slider" id="sus-s8">
+        <input type="radio" name="slider" id="sus-s9">
+        <input type="radio" name="slider" id="sus-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://www.papodecinema.com.br/wp-content/uploads/2012/04/20180529-download.webp" >
+                </div>
+                <div class="filme-info">
+                    <h3>Ilha do Medo</h3>
+                    <p>2010</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Dois agentes federais investigam o desaparecimento de uma paciente em um hospital psiquiátrico localizado em uma ilha isolada. Quanto mais avançam, mais percebem que a verdade está escondida sob camadas de manipulação, segredos e sanidade questionável. Um suspense denso, com atmosfera pesada e final memorável.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/pictures/14/08/20/21/11/442051.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Garota Exemplar</h3>
+                    <p>2014</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Após o desaparecimento de Amy, seu marido Nick se torna o principal suspeito. A opinião pública se vira contra ele, enquanto reviravoltas revelam mentiras, manipulação e jogos psicológicos profundos. Nada é o que parece — e cada descoberta torna a história mais chocante.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/17/04/19/21/08/577190.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Corra!</h3>
+                    <p>2017</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Durante uma visita à família da namorada, Chris percebe comportamentos estranhamente educados e incômodos. Conforme investiga, descobre um esquema perturbador mascarado de boa convivência racial. A tensão cresce gradualmente até explodir em revelações assustadoras e críticas sociais poderosas.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/23/12/19/14/31/0947044.png">
+                </div>
+                <div class="filme-info">
+                    <h3>Anatomia de uma Queda</h3>
+                    <p>2023</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Depois da morte do marido em circunstâncias misteriosas, Sandra — esposa e principal suspeita — enfrenta um julgamento intenso que tenta responder se houve acidente, suicídio ou assassinato. O filme desmonta percepções, memórias e relações com precisão cirúrgica, convidando o espectador a julgar os personagens a cada detalhe revelado.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,0</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/29/90/19874059.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3> A Órfã </h3>
+                    <p>2009</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Após adotarem a doce e misteriosa Esther, um casal começa a vivenciar acontecimentos inquietantes e agressivos. A mãe percebe sinais perigosos na menina, enquanto o pai se recusa a acreditar. O filme cresce em tensão até um plot twist devastador, revelando uma verdade perturbadora sobre a criança.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/90/53/94/20101506.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3> O Sexto Sentido </h3>
+                    <p>1999</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um garoto atormentado afirma ver pessoas mortas. Tentando ajudá-lo, um psicólogo enfrenta revelações emocionais e tramas profundas ligadas ao próprio passado. A narrativa caminha com sutileza até um dos finais mais impressionantes e marcantes da história do cinema.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/95/54/61/20413497.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Cidade dos Sonhos</h3>
+                    <p>2001</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Após chegar a Los Angeles, uma jovem atriz se envolve com uma mulher misteriosa que perdeu a memória após um acidente. Juntas, tentam reconstruir sua identidade, mas quanto mais avançam, mais a narrativa se fragmenta entre sonho, trauma e fantasia. O filme conduz o público para um labirinto psicológico hipnótico, surreal e desafiador, onde nada é literal e tudo pode ser interpretação.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,0</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/14/10/07/22/16/591185.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Silêncio dos Inocentes</h3>
+                    <p>1991</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>A jovem agente Clarice Starling busca auxílio do brilhante e manipulador Hannibal Lecter para capturar um assassino em série. O jogo psicológico entre ambos se torna um campo minado mental, criando momentos de tensão extrema e diálogos inesquecíveis.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/26/26/19873673.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Colecionador de Ossos</h3>
+                    <p> 1999</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um detetive tetraplégico e uma policial iniciante tentam decifrar pistas deixadas por um serial killer. Cada descoberta conduz a cenas brutais e investigações de alta pressão, onde tempo e mente se tornam armas — e inimigos.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3 </p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/17/02/24/16/32/482058.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Fragmentado</h3>
+                    <p>2016</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um homem com múltiplas personalidades sequestra três adolescentes enquanto uma nova e terrível persona emerge dentro dele. A tensão psicológica aumenta à medida que suas identidades disputam controle, criando um suspense claustrofóbico que revela o limite entre trauma e monstruosidade.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="sus-s1" class="manual-btn"></label>
+        <label for="sus-s2" class="manual-btn"></label>
+        <label for="sus-s3" class="manual-btn"></label>
+        <label for="sus-s4" class="manual-btn"></label>
+        <label for="sus-s5" class="manual-btn"></label>
+        <label for="sus-s6" class="manual-btn"></label>
+        <label for="sus-s7" class="manual-btn"></label>
+        <label for="sus-s8" class="manual-btn"></label>
+        <label for="sus-s9" class="manual-btn"></label>
+        <label for="sus-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+    </section>
+    <section id="policial">
+        <h2>Policial</h2>
+              <div class="caroussel">
+    
+        <input type="radio" name="slider" id="po-s1" checked>
+        <input type="radio" name="slider" id="po-s2">
+        <input type="radio" name="slider" id="po-s3">
+        <input type="radio" name="slider" id="po-s4">
+        <input type="radio" name="slider" id="po-s5">
+        <input type="radio" name="slider" id="po-s6">
+        <input type="radio" name="slider" id="po-s7">
+        <input type="radio" name="slider" id="po-s8">
+        <input type="radio" name="slider" id="po-s9">
+        <input type="radio" name="slider" id="po-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/90/93/20/20120876.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Poderoso Chefão</h3>
+                    <p>1972</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>A história acompanha a família Corleone, uma das mais poderosas da máfia italiana nos EUA. Após um atentado contra Don Vito, seu filho Michael assume a liderança e se vê mergulhado em um universo dominado por crime, honra, traição e poder, transformando-se em alguém muito além do que imaginava.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/90/18/94/20085052.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Os Infiltrados</h3>
+                    <p>2006</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um jovem policial é infiltrado na máfia enquanto, paralelamente, um criminoso se infiltra na polícia. Os dois vivem sob constante tensão, tentando se esconder e descobrir quem é o infiltrado do outro lado. Quando as identidades começam a ser reveladas, o jogo se torna mortal.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/pictures/210/124/21012465_2013061319170245.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Seven - Os Sete Crimes Capitais</h3>
+                    <p>1995</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Dois detetives investigam assassinatos inspirados nos sete pecados capitais. O caso torna-se cada vez mais complexo, sombrio e emocionalmente pesado, levando a uma conclusão impactante e memorável. Um dos thrillers policiais mais marcantes do cinema.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/87/02/76/19871246.jpg">
+                </div>
+                <div class="filme-info">
+                    <h3>Cidade de Deus</h3>
+                    <p>2002</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Ambientado em uma favela do Rio de Janeiro, o filme mostra o crescimento do crime organizado pelos olhos de jovens que nasceram e viveram ali. Enquanto alguns se tornam criminosos, outros tentam escapar desse destino. Realista, intenso e de grande impacto social, é um marco do cinema brasileiro e mundial.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/96/54/49/20474313.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Profissioanl</h3>
+                    <p>1994</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Após ver sua família ser assassinada, uma garota passa a viver com Léon, um assassino profissional quieto e disciplinado. Entre eles nasce um vínculo improvável enquanto ambos se tornam alvos de criminosos e policiais corruptos. Um drama policial com emoção e suspense.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/90/74/89/20111374.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Grande Truque </h3>
+                    <p>2006</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Dois ilusionistas rivais travam uma guerra obsessiva depois de um acidente em palco. Eles se envolvem em investigações, espionagem e crimes que ultrapassam a ética. Mistério, traição e reviravoltas fazem do filme um thriller policial único.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/22/27/19873266.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Zodáco</h3>
+                    <p>2007</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Baseado em fatos reais, segue a obsessão de detetives e jornalistas pelo assassino conhecido como Zodíaco, que aterrorizou San Francisco por anos. A investigação se arrasta, desgastando vidas, relacionamentos e saúde mental dos envolvidos.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/30/09/19874080.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Sherlock Holmes </h3>
+                    <p>2009</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Holmes e Watson tentam desvendar uma série de crimes misteriosos que parecem ligados ao sobrenatural. Com raciocínio lógico e deduções rápidas, Holmes enfrenta adversários engenhosos em uma Londres cheia de perigo.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/93/46/52/20258492.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Fogo Contra Fogo</h3>
+                    <p>1995</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um grupo de ladrões extremamente habilidosos planeja seu último grande assalto. Um detetive incansável tenta capturá-los, criando um duelo intenso entre criminosos e lei. O filme é conhecido pelo encontro lendário entre Pacino e De Niro.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/23/02/09/19/37/4487891.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Luther - O Cair da Noite</h3>
+                    <p>2023</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Luther: O Cair da Noite mostra o brilhante detetive John Luther (Idris Elba) atrás das grades, mas ele foge da prisão para caçar um psicopata cibernético sádico, David Robey (Andy Serkis), que aterroriza Londres e zomba de Luther, levando o detetive a uma caçada perigosa enquanto é caçado pela polícia, que o considera foragido, num jogo de gato e rato onde ele fará de tudo para capturar o vilão. </p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,0</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="po-s1" class="manual-btn"></label>
+        <label for="po-s2" class="manual-btn"></label>
+        <label for="po-s3" class="manual-btn"></label>
+        <label for="po-s4" class="manual-btn"></label>
+        <label for="po-s5" class="manual-btn"></label>
+        <label for="po-s6" class="manual-btn"></label>
+        <label for="po-s7" class="manual-btn"></label>
+        <label for="po-s8" class="manual-btn"></label>
+        <label for="po-s9" class="manual-btn"></label>
+        <label for="po-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+    </section>
+
+    <section id="guerra">
+        <h2>Guerra</h2>
+               <div class="caroussel">
+    
+        <input type="radio" name="slider" id="gue-s1" checked>
+        <input type="radio" name="slider" id="gue-s2">
+        <input type="radio" name="slider" id="gue-s3">
+        <input type="radio" name="slider" id="gue-s4">
+        <input type="radio" name="slider" id="gue-s5">
+        <input type="radio" name="slider" id="gue-s6">
+        <input type="radio" name="slider" id="gue-s7">
+        <input type="radio" name="slider" id="gue-s8">
+        <input type="radio" name="slider" id="gue-s9">
+        <input type="radio" name="slider" id="gue-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/96/07/36/20443914.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Resgate do Soldado Ryan</h3>
+                    <p>1998</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Um pelotão é enviado para resgatar o último filho vivo de uma família após a morte de seus irmãos na Segunda Guerra Mundial. Em meio a batalhas brutais, os soldados enfrentam medo, empatia e sacrifício enquanto descobrem o real custo da guerra.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,7</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/17/06/08/16/58/110585.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3> Dunkirk </h3>
+                    <p>2017</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Na França, milhares de soldados aliados ficam encurralados pelas forças nazistas. O filme acompanha o desespero por três perspectivas — terra, mar e ar — em uma corrida angustiante para evacuar mais de 300 mil combatentes antes que seja tarde demais.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/pictures/16/11/21/15/29/457312.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Até o Último Homem</h3>
+                    <p>2016</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Baseado em fatos reais, acompanha Desmond Doss, um soldado que se recusa a portar armas. Atuando como médico, salva inúmeros companheiros em uma batalha agravada pelo caos e pelo fogo inimigo, provando que coragem também pode ser pacífica.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/19/10/04/19/42/5605017.jpg">
+                </div>
+                <div class="filme-info">
+                    <h3>1917</h3>
+                    <p>2019</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Dois soldados britânicos precisam atravessar território dominado pelo inimigo para impedir que um batalhão caminhe rumo à morte. Filmado em plano-sequência, o filme coloca o espectador dentro da tensão, onde cada segundo pode ser o último.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/pictures/14/10/28/21/28/104479.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Corações de Ferro</h3>
+                    <p>2014</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Um tanque norte-americano cruza território alemão no fim da guerra. A tripulação enfrenta batalhas intensas e um novato inexperiente precisa se adaptar ao horror real do conflito para permanecer vivo e proteger seus companheiros.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/96/98/86/20500637.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Apocalypse Now</h3>
+                    <p>1979</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Na Guerra do Vietnã, um capitão recebe uma missão para eliminar um coronel que enlouqueceu e passou a comandar uma tropa própria no meio da selva. A jornada se torna um mergulho na loucura humana, mostrando o lado psicológico e devastador do combate.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/19/75/19873004.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Pearl Harbor</h3>
+                    <p>2001</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Dois pilotos têm suas vidas transformadas quando o Japão ataca Pearl Harbor, levando os EUA à Segunda Guerra. Entre amor, patriotismo e dor, o filme mostra a dimensão histórica de um dos ataques mais marcantes do século XX.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/96/51/64/20472252.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Desejo e Reparação</h3>
+                    <p>2007</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Durante a Segunda Guerra Mundial, um casal apaixonado é separado após uma falsa acusação feita por uma jovem imatura. Anos depois, já adulta, ela tenta reparar o erro enquanto o conflito devasta vidas e destinos. O filme mistura romance, tragédia e o peso da culpa com beleza visual e emocional profunda.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/pictures/20/01/28/22/54/2304385.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Jojo Rabbit</h3>
+                    <p>2019</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Na Alemanha nazista, um menino absorvido pela ideologia de Hitler enfrenta um choque ao descobrir que sua mãe esconde uma judia em casa. Entre humor ácido e drama, o filme trata a guerra com sensibilidade, mostrando como a inocência pode ser transformada pela empatia.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/31/36/19874211.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Guerra ao Terror</h3>
+                    <p>2008</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Uma equipe que desarma bombas no Iraque vive sob tensão constante, onde qualquer passo pode ser fatal. O filme explora o trauma, o vício pela adrenalina e o impacto psicológico irreversível da guerra em soldados que não conseguem voltar a uma vida normal.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,8</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="gue-s1" class="manual-btn"></label>
+        <label for="gue-s2" class="manual-btn"></label>
+        <label for="gue-s3" class="manual-btn"></label>
+        <label for="gue-s4" class="manual-btn"></label>
+        <label for="gue-s5" class="manual-btn"></label>
+        <label for="gue-s6" class="manual-btn"></label>
+        <label for="gue-s7" class="manual-btn"></label>
+        <label for="gue-s8" class="manual-btn"></label>
+        <label for="gue-s9" class="manual-btn"></label>
+        <label for="gue-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+    </section>
+    <section id="fantasia">
+        <h2>Fantasia</h2>
+                <div class="caroussel">
+    
+        <input type="radio" name="slider" id="fan-s1" checked>
+        <input type="radio" name="slider" id="fan-s2">
+        <input type="radio" name="slider" id="fan-s3">
+        <input type="radio" name="slider" id="fan-s4">
+        <input type="radio" name="slider" id="fan-s5">
+        <input type="radio" name="slider" id="fan-s6">
+        <input type="radio" name="slider" id="fan-s7">
+        <input type="radio" name="slider" id="fan-s8">
+        <input type="radio" name="slider" id="fan-s9">
+        <input type="radio" name="slider" id="fan-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/92/91/32/20224832.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Senhor dos Anéis: A Sociedade do Anel </h3>
+                    <p>2001</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Frodo Bolseiro descobre que herdou um anel com poder capaz de dominar toda a Terra-média. Ele parte em uma jornada ao lado de magos, elfos, humanos e anões para destruir o artefato na Montanha da Perdição. A aventura marca o início de uma batalha gigantesca entre o bem e o mal, colocando a coragem e a amizade como armas principais.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/92/91/47/20224867.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Senhor dos Anéis: O Retorno do Rei </h3>
+                    <p>2003</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+No final épico da trilogia, a guerra contra Sauron chega ao auge. Frodo e Sam continuam sua jornada final rumo ao vulcão, enquanto exércitos lutam para impedir a ascensão das trevas. O destino do mundo depende do sucesso dessa última missão.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,7</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/95/59/60/20417256.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Harry Potter e a Pedra Filosofal</h3>
+                    <p>2001</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Harry descobre que é bruxo e começa a estudar em Hogwarts, onde faz amigos, enfrenta criaturas mágicas e descobre segredos sobre seu passado e sobre Voldemort. Sua jornada no mundo da magia está apenas começando.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/93/88/04/20282944.jpg">
+                </div>
+                <div class="filme-info">
+                    <h3>Harry Potter e o Prisioneiro de Azkaban </h3>
+                    <p>2004</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Com a fuga de Sirius Black, Hogwarts se torna um local perigoso. Dementadores rondam a escola e verdades do passado começam a se revelar, dando um tom mais sombrio e maduro à história.
+                    </p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/90/59/44/20103781.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa </h3>
+                    <p>2005</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Após entrarem em um guarda-roupa mágico, quatro irmãos chegam ao reino de Nárnia, onde criaturas falantes e uma feiticeira cruel controlam o inverno eterno. Eles se unem a Aslan, o grande leão, para salvar o reino.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/78/87/87/19482335.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Abracadabra</h3>
+                    <p>1993</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Um trio de bruxas irmãs é acidentalmente revivido na noite de Halloween na cidade de Salem. Para manterem-se vivas, elas precisam roubar a juventude das crianças locais. Enquanto isso, um grupo de amigos tenta detê-las antes do amanhecer. O filme mistura humor, magia e clima de fantasia com diversão leve e nostálgica.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/87/30/40/20028676.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Avatar</h3>
+                    <p>2009</p>
+                    
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Em Pandora, uma lua habitada por uma raça nativa espiritual e conectada à natureza, humanos chegam em busca de recursos. Jake Sully, em um corpo avatar, começa a se envolver com o povo Na’vi e questiona sua lealdade enquanto uma guerra iminente se aproxima.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/87/07/40/19871748.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3> A Fantástica Fábrica de Chocolate </h3>
+                    <p>2005</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Charlie Bucket, um garoto humilde, descobre um bilhete dourado que dá acesso à incrível fábrica de Willy Wonka. Lá, doces impossíveis, invenções mágicas e lições sobre caráter surgem a cada novo corredor explorado. Uma fantasia deliciosa e cheia de imaginação.
+ </p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/93/94/10/20287529.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3> O Mágico de Oz</h3>
+                    <p>1939</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Após um tornado, Dorothy é levada para Oz, onde embarca em uma aventura ao lado de um Espantalho, um Homem de Lata e um Leão. Seguindo a estrada de tijolos amarelos, ela tenta encontrar o Mágico para conseguir voltar para casa.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/31/00/19874174.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Alice no País das Maravilhas</h3>
+                    <p>2010</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>
+Alice retorna ao mundo estranho da infância, onde criaturas excêntricas e desafios surreais a aguardam. Para salvar o País das Maravilhas, ela precisará descobrir quem realmente é e enfrentar a tirânica Rainha de Copas.
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="fan-s1" class="manual-btn"></label>
+        <label for="fan-s2" class="manual-btn"></label>
+        <label for="fan-s3" class="manual-btn"></label>
+        <label for="fan-s4" class="manual-btn"></label>
+        <label for="fan-s5" class="manual-btn"></label>
+        <label for="fan-s6" class="manual-btn"></label>
+        <label for="fan-s7" class="manual-btn"></label>
+        <label for="fan-s8" class="manual-btn"></label>
+        <label for="fan-s9" class="manual-btn"></label>
+        <label for="fan-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+       
+    </section>
+
+    
+    <section id="animacao">
+        <h2>Animação</h2>
+               <div class="caroussel">
+    
+        <input type="radio" name="slider" id="ani-s1" checked>
+        <input type="radio" name="slider" id="ani-s2">
+        <input type="radio" name="slider" id="ani-s3">
+        <input type="radio" name="slider" id="ani-s4">
+        <input type="radio" name="slider" id="ani-s5">
+        <input type="radio" name="slider" id="ani-s6">
+        <input type="radio" name="slider" id="ani-s7">
+        <input type="radio" name="slider" id="ani-s8">
+        <input type="radio" name="slider" id="ani-s9">
+        <input type="radio" name="slider" id="ani-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://images.justwatch.com/poster/115572244/s718/o-rei-leao.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Rei Leão</h3>
+                    <p>1994</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Simba é um jovem leão destinado a ser rei, mas foge do seu reino após a morte do pai, Mufasa. Longe de casa, ele cresce sem responsabilidades, até perceber que precisa enfrentar seu passado e assumir seu verdadeiro lugar no ciclo da vida.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,7</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/91/25/21/20154443.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Procurando Nemo</h3>
+                    <p>2003</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Nemo, um pequeno peixe-palhaço, é capturado por um mergulhador e levado para um aquário. Seu pai, Marlin, embarca em uma perigosa aventura pelo oceano para resgatá-lo, contando com a ajuda da divertida e esquecida Dory.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/91/54/04/20150812.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Shrek</h3>
+                    <p>2001</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Shrek é um ogro solitário que tem seu pântano invadido por criaturas de contos de fadas. Para recuperar sua tranquilidade, ele aceita resgatar a princesa Fiona para o vilão Lorde Farquaad, mas acaba vivendo uma história cheia de humor e descobertas.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/15/05/14/14/20/365361.jpg">
+                </div>
+                <div class="filme-info">
+                    <h3>Divertida Mente</h3>
+                    <p>2015</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Dentro da mente da garota Riley vivem as emoções Alegria, Tristeza, Medo, Raiva e Nojinho, que controlam suas reações. Quando Riley se muda de cidade, suas emoções precisam aprender a trabalhar juntas para ajudá-la a lidar com as mudanças.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/87/89/83/20028679.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Meu Malvado Favorito</h3>
+                    <p>2010</p>
+<p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+<p>Gru é um vilão que planeja roubar a Lua, mas seus planos mudam quando ele adota três meninas órfãs. Aos poucos, ele descobre sentimentos novos e aprende o verdadeiro significado de família.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/91/05/36/20127436.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Toy Story - Um Mundo de Aventuras </h3>
+                    <p>1995</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Os brinquedos de Andy ganham vida quando os humanos não estão por perto. Woody, o brinquedo favorito, sente-se ameaçado com a chegada de Buzz Lightyear, mas os dois precisam unir forças para voltar para casa após se perderem.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/210/527/21052756_20131024195513383.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>A Viagem de Chihiro </h3>
+                    <p>2001</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Chihiro é uma garota que entra em um mundo mágico governado por espíritos após seus pais serem transformados em porcos. Para sobreviver e salvá-los, ela precisa enfrentar desafios, amadurecer e descobrir sua força interior.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/16/09/12/22/13/415370.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Moana: Um Mar de Aventuras</h3>
+                    <p>2016</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Moana é uma jovem corajosa escolhida pelo oceano para devolver o coração da deusa Te Fiti e salvar sua ilha. Em sua jornada, ela enfrenta o mar aberto, descobre sua identidade e aprende o verdadeiro significado de liderança.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/92/03/73/20176438.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Up - Altas Aventuras </h3>
+                    <p>2009</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Carl Fredricksen é um senhor viúvo que decide realizar o sonho de sua falecida esposa: viajar até a América do Sul. Para isso, ele amarra milhares de balões em sua casa e acaba vivendo uma grande aventura ao lado do garoto explorador Russell, aprendendo sobre amizade, luto e recomeços.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/img/2c/59/2c5907be8f52c06b3cba679cd43d2ed7.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Como Treinar o Seu Dragão</h3>
+                    <p>2010</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Soluço é um jovem viking que vive em uma vila inimiga de dragões. Ao fazer amizade com um dragão ferido, ele passa a questionar tradições antigas e embarca em uma aventura que transforma para sempre a relação entre humanos e dragões.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="ani-s1" class="manual-btn"></label>
+        <label for="ani-s2" class="manual-btn"></label>
+        <label for="ani-s3" class="manual-btn"></label>
+        <label for="ani-s4" class="manual-btn"></label>
+        <label for="ani-s5" class="manual-btn"></label>
+        <label for="ani-s6" class="manual-btn"></label>
+        <label for="ani-s7" class="manual-btn"></label>
+        <label for="ani-s8" class="manual-btn"></label>
+        <label for="ani-s9" class="manual-btn"></label>
+        <label for="ani-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+    </section>
+    
+    <section id="comedia">
+        <h2>Comédia</h2>
+              <div class="caroussel">
+    
+        <input type="radio" name="slider" id="com-s1" checked>
+        <input type="radio" name="slider" id="com-s2">
+        <input type="radio" name="slider" id="com-s3">
+        <input type="radio" name="slider" id="com-s4">
+        <input type="radio" name="slider" id="com-s5">
+        <input type="radio" name="slider" id="com-s6">
+        <input type="radio" name="slider" id="com-s7">
+        <input type="radio" name="slider" id="com-s8">
+        <input type="radio" name="slider" id="com-s9">
+        <input type="radio" name="slider" id="com-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/97/52/82/20534159.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>As Branquelas</h3>
+                    <p>2004</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Dois agentes do FBI se disfarçam de socialites para investigar um possível sequestro. A missão sai totalmente do controle, gerando situações absurdas e muita confusão.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/87/29/37/19874003.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Se Beber, Não Case! </h3>
+                    <p>2009</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Após uma despedida de solteiro em Las Vegas, três amigos acordam sem memória da noite anterior e precisam refazer os passos perdidos para encontrar o noivo desaparecido.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/pictures/210/061/21006150_20130515172540045.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Todo Mundo em Pânico </h3>
+                    <p>2000</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Uma paródia de filmes de terror que acompanha um grupo de adolescentes atrapalhados tentando sobreviver a um misterioso assassino mascarado.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 2,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/210/299/21029996_20130821205722213.jpg">
+                </div>
+                <div class="filme-info">
+                    <h3>Gente Grande</h3>
+                    <p>2010</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Cinco amigos se reencontram anos depois da escola para um fim de semana com suas famílias, revivendo a juventude e se envolvendo em situações engraçadas.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,0</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/pictures/210/087/21008705_20130527194056821.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Meninas Malvadas</h3>
+                    <p>2004</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Cady entra em uma nova escola e se envolve com o grupo mais popular do colégio, aprendendo da forma mais divertida e caótica como funciona a hierarquia social adolescente.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/21/42/19873179.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Superbad – É Hoje </h3>
+                    <p>2007</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Dois amigos adolescentes vivem uma noite cheia de confusões enquanto tentam aproveitar a última chance de curtir a juventude antes do fim do ensino médio.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/03/15/19871286.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Click</h3>
+                    <p>2006</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um arquiteto encontra um controle remoto mágico que permite avançar, voltar e pausar momentos da vida, mas logo percebe que pular o tempo tem consequências inesperadas.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/86/97/26/19870677.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Ace Ventura: Um Detetive Diferente </h3>
+                    <p>1994</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um detetive excêntrico especializado em animais se envolve em um caso maluco que exige muita criatividade, exagero e humor nonsense.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,8</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/14/10/19872429.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Norbit</h3>
+                    <p>2007</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um homem de bom coração tenta se livrar de um casamento desastroso ao reencontrar o amor de sua infância, vivendo situações exageradas e constrangedoras.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,2</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/15/10/20/18/32/194525.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3> O Mentiroso</h3>
+                    <p>1997</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um advogado acostumado a mentir perde a capacidade de dizer qualquer falsidade por 24 horas, colocando sua carreira e sua vida pessoal em situações hilárias.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="com-s1" class="manual-btn"></label>
+        <label for="com-s2" class="manual-btn"></label>
+        <label for="com-s3" class="manual-btn"></label>
+        <label for="com-s4" class="manual-btn"></label>
+        <label for="com-s5" class="manual-btn"></label>
+        <label for="com-s6" class="manual-btn"></label>
+        <label for="com-s7" class="manual-btn"></label>
+        <label for="com-s8" class="manual-btn"></label>
+        <label for="com-s9" class="manual-btn"></label>
+        <label for="com-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+    </section>
+    
+    <section id="natal">
+        <h2>Natal</h2>
+               <div class="caroussel">
+    
+        <input type="radio" name="slider" id="natal-s1" checked>
+        <input type="radio" name="slider" id="natal-s2">
+        <input type="radio" name="slider" id="natal-s3">
+        <input type="radio" name="slider" id="natal-s4">
+        <input type="radio" name="slider" id="natal-s5">
+        <input type="radio" name="slider" id="natal-s6">
+        <input type="radio" name="slider" id="natal-s7">
+        <input type="radio" name="slider" id="natal-s8">
+        <input type="radio" name="slider" id="natal-s9">
+        <input type="radio" name="slider" id="natal-s10">
+    
+      
+        <div class="slides">
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/93/93/95/20287484.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Esqueceram de Mim </h3>
+                    <p>1990</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Kevin McCallister, um menino de 8 anos, é esquecido sozinho em casa quando sua família viaja para Paris no Natal. Ao perceber que dois ladrões pretendem invadir sua casa, Kevin usa sua inteligência e criatividade para proteger o lar, vivendo situações divertidas enquanto aprende sobre família e responsabilidade.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,4</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/89/69/60/20395922.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Grinch</h3>
+                    <p>2000</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>O Grinch é uma criatura rabugenta que odeia o Natal e mora isolado do resto da cidade de Quemlândia. Decidido a acabar com a festa, ele planeja roubar todos os símbolos natalinos, mas acaba descobrindo que o verdadeiro espírito do Natal vai muito além de presentes e enfeites.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,9</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+             <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/95/30/85/20395674.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Expresso Polar </h3>
+                    <p>2004</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Na véspera de Natal, um garoto que começa a duvidar da existência do Papai Noel embarca em um trem mágico chamado Expresso Polar, rumo ao Polo Norte. Ao longo da viagem, ele vive aventuras que reacendem sua fé, sua imaginação e o verdadeiro espírito natalino.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/95/31/11/20395807.jpg">
+                </div>
+                <div class="filme-info">
+                    <h3>Um Herói de Brinquedo </h3>
+                    <p>1996</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Howard Langston promete ao filho o brinquedo mais desejado do Natal, mas deixa tudo para a última hora. Na véspera, ele entra em uma corrida caótica contra outros pais para encontrar o raro brinquedo, enfrentando situações engraçadas e aprendendo o verdadeiro valor da presença e do amor familiar.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,7</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/14/12/19/16/09/036465.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Milagre na Rua 34 </h3>
+                    <p>1994</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Um bom velhinho contratado para trabalhar como Papai Noel em uma loja passa a afirmar que é o verdadeiro Noel. Sua sinceridade provoca mudanças na vida de várias pessoas e acaba levando o caso aos tribunais, reacendendo a fé, a esperança e a magia do Natal.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,8</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/95/33/59/20397971.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>A Felicidade Não Se Compra  </h3>
+                    <p>1946</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>George Bailey é um homem bondoso que, em meio a dificuldades financeiras e emocionais na véspera de Natal, pensa em desistir da própria vida. Um anjo é enviado para mostrar como o mundo seria sem ele, ajudando George a perceber o quanto sua existência é importante para todos ao seu redor.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,6</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/18/10/10/20/06/1581256.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3> Crônicas de Natal </h3>
+                    <p>2018</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Dois irmãos tentam gravar o Papai Noel na noite de Natal, mas acabam se envolvendo em uma grande confusão que coloca a data em risco. Junto com um Papai Noel moderno e aventureiro, eles precisam salvar o Natal e redescobrir a importância da união familiar.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,1</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/90/48/68/20099172.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>O Estranho Mundo de Jack </h3>
+                    <p>1993</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Jack Skellington, o rei da Cidade do Halloween, se cansa da rotina sombria e descobre a Cidade do Natal. Encantado com a alegria da data, ele decide assumir o controle do Natal, mas seu plano acaba trazendo confusão. O filme aborda identidade, pertencimento e o verdadeiro significado das celebrações.
+
+</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,3</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/95/31/17/20395847.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Um Duende em Nova York </h3>
+                    <p>2003</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>Buddy é um humano criado por elfos no Polo Norte após ser levado acidentalmente ainda bebê. Já adulto, ele descobre que não é um elfo de verdade e parte para Nova York em busca do pai. Sua inocência e entusiasmo espalham o espírito natalino por onde passa.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 3,5</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="imagem-capa">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/90/59/37/20103751.jpg" >
+                </div>
+                <div class="filme-info">
+                    <h3>Simplesmente Amor</h3>
+                    <p>Ação, 2008</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Sinopse</p>
+                    <p>O filme acompanha várias histórias românticas interligadas que acontecem em Londres durante o período de Natal. Cada personagem vive seus próprios dilemas amorosos, mostrando diferentes formas de amor, amizade e reconciliação nessa época especial do ano.</p>
+                    <p span style="color:  rgb(13, 126, 120);font-size: 18px;">Avaliação: ⭐ 4,0</p>
+                    <a href="formulario.html" class="botao-compra">Alugar DVD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="navi">
+        <label for="natal-s1" class="manual-btn"></label>
+        <label for="natal-s2" class="manual-btn"></label>
+        <label for="natal-s3" class="manual-btn"></label>
+        <label for="natal-s4" class="manual-btn"></label>
+        <label for="natal-s5" class="manual-btn"></label>
+        <label for="natal-s6" class="manual-btn"></label>
+        <label for="natal-s7" class="manual-btn"></label>
+        <label for="natal-s8" class="manual-btn"></label>
+        <label for="natal-s9" class="manual-btn"></label>
+        <label for="natal-s10" class="manual-btn"></label>
+    </div>
+
+    
+    <div class="navigation-arrows">
+       
+    </div>
+
+</div>
+    </section>
+</body>
+</html>
